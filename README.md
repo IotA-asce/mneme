@@ -1,10 +1,25 @@
 # Mneme
 
-Mneme is a memory-centered cognition engine for a lifelike android head.
+**A local cognition prototype for a lifelike android head.** Mneme turns observations into attention and intent, retrieves context from memory, and expresses its responses through a browser avatar and simulated skills. The Local Living Lab runs on your computer. Physical actuation is a future stage.
 
-The current repository is a local Python prototype for the **brain-first Local Living Lab** phase of that architecture. It focuses on safe, testable cognition boundaries: perception workers publish observations, state builders publish state, memory stores and retrieves context, attention chooses what matters, the executive publishes intent, virtual skills consume that intent, and physical actuators remain outside the runtime.
+[Try the browser lab](#try-the-browser-lab) · [Current status](#current-status) · [Memory and runtime](#what-works-now) · [Architecture docs](docs/README.md)
 
-Mneme does not currently control physical hardware.
+![Mneme Local Living Lab showing the virtual head recalling a preference, alongside cognition and memory review panels](docs/assets/living-lab.png)
+
+*The Local Living Lab with fake devices and a synthetic conversation. The avatar’s response comes from Mneme’s deterministic memory and dialogue loop.*
+
+## Try the browser lab
+
+From a clone of this repository, use Python 3.11 or later.
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -e .
+mneme ui --device-backend fake
+```
+
+Open `http://127.0.0.1:8765`. Send “Remember that I like tea” and then “What do I like?” to see memory recall and inspect the runtime state. The fake-device demo runs with the base install. The [Local Living Lab runbook](docs/runbooks/LOCAL_LIVING_LAB.md) covers optional speech, vision, and model setup.
 
 ## Current Status
 
